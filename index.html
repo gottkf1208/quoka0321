@@ -1,0 +1,661 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q.U.O.K.A 2026 총회 — IN BLOOM</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bloom-white: #FFFFFF;
+    --bloom-cream: #F9FBFF; 
+    --bloom-sky: #E3F2FD;   
+    --bloom-denim-light: #B0C4DE;
+    --bloom-denim: #5B7FA5;
+    --bloom-sage: #A8B5A0;
+    --bloom-sage-dark: #6D7A66;
+    --bloom-rose: #FFEBEE;
+    --bloom-rose-accent: #E8C4C4;
+    --bloom-charcoal: #2C2C2C;
+    --bloom-warm-gray: #707070;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Noto Sans KR', sans-serif;
+    --font-accent: 'Cormorant Garamond', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bloom-white);
+    color: var(--bloom-charcoal);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(176, 196, 222, 0.2);
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--bloom-denim);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bloom-warm-gray);
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--bloom-denim); }
+
+  /* Hero Section */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at top right, var(--bloom-sky), transparent),
+                radial-gradient(circle at bottom left, var(--bloom-rose), transparent),
+                var(--bloom-white);
+    text-align: center;
+    padding: 0 24px;
+  }
+
+  .hero-content {
+    z-index: 10;
+    animation: fadeInUp 1.5s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 8px 24px;
+    border: 1px solid var(--bloom-denim-light);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--bloom-denim);
+    margin-bottom: 32px;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(60px, 12vw, 130px);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 24px;
+    color: var(--bloom-charcoal);
+  }
+
+  .hero-title span.italic {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--bloom-denim-light);
+  }
+
+  .hero-slogan {
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 300;
+    color: var(--bloom-charcoal);
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+  }
+
+  /* Petal Effect */
+  #petals-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .petal {
+    position: absolute;
+    background: var(--bloom-rose-accent);
+    border-radius: 150% 0 150% 150%;
+    opacity: 0.3;
+    animation: petalFall linear infinite;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Section Styles */
+  section {
+    padding: 120px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    margin-bottom: 80px;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--bloom-denim);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+  }
+
+  .section-title .accent {
+    font-style: italic;
+    color: var(--bloom-denim-light);
+  }
+
+  /* Vision Grid */
+  .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+  }
+
+  .vision-card {
+    background: var(--bloom-white);
+    padding: 48px 40px;
+    border-radius: 32px;
+    border: 1px solid rgba(176, 196, 222, 0.2);
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vision-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--bloom-sky);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .vision-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(91, 127, 165, 0.1);
+    border-color: var(--bloom-denim-light);
+  }
+
+  .vision-card:hover::before {
+    opacity: 1;
+  }
+
+  .vision-num {
+    font-family: var(--font-accent);
+    font-size: 14px;
+    color: var(--bloom-denim-light);
+    display: block;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .vision-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--bloom-denim);
+  }
+
+  .vision-en {
+    font-family: var(--font-accent);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--bloom-warm-gray);
+    margin-bottom: 16px;
+  }
+
+  .vision-desc {
+    font-size: 14px;
+    color: var(--bloom-warm-gray);
+    line-height: 1.8;
+  }
+
+  /* Timetable Section */
+  .timetable-box {
+    background: var(--bloom-cream);
+    border-radius: 40px;
+    padding: 60px;
+    border: 1px solid rgba(176, 196, 222, 0.1);
+  }
+
+  .time-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(176, 196, 222, 0.2);
+  }
+
+  .time-row:last-child { border-bottom: none; }
+
+  .time-val {
+    font-family: var(--font-accent);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--bloom-denim);
+  }
+
+  .time-info h4 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .time-info p {
+    font-size: 14px;
+    color: var(--bloom-warm-gray);
+  }
+
+  .time-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--bloom-sky);
+    color: var(--bloom-denim);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 12px;
+  }
+
+  /* Speaker Cards */
+  .speaker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .speaker-card {
+    background: var(--bloom-white);
+    padding: 50px;
+    border-radius: 40px;
+    border: 1px solid rgba(176, 196, 222, 0.2);
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+
+  .speaker-avatar {
+    width: 60px;
+    height: 60px;
+    background: var(--bloom-sky);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-accent);
+    color: var(--bloom-denim);
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .speaker-meta h5 { font-size: 22px; margin-bottom: 4px; }
+  .speaker-meta .role { color: var(--bloom-denim); font-weight: 600; font-size: 14px; margin-bottom: 16px; }
+  .speaker-meta p { font-size: 14px; color: var(--bloom-warm-gray); line-height: 1.7; }
+
+  /* Map Section */
+  .map-wrapper {
+    position: relative;
+    margin-top: 40px;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(91, 127, 165, 0.08);
+  }
+
+  .map-iframe {
+    width: 100%;
+    height: 450px;
+    border: none;
+    filter: grayscale(0.2) contrast(1.1);
+  }
+
+  .map-overlay-box {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    z-index: 10;
+    max-width: 320px;
+  }
+
+  .map-overlay-box h4 {
+    font-size: 20px;
+    color: var(--bloom-denim);
+    margin-bottom: 8px;
+  }
+
+  .map-overlay-box p {
+    font-size: 14px;
+    color: var(--bloom-warm-gray);
+    line-height: 1.5;
+  }
+
+  .dress-code-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--bloom-denim);
+    border-top: 1px solid var(--bloom-sky);
+    padding-top: 12px;
+    width: 100%;
+  }
+
+  footer {
+    padding: 100px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(176, 196, 222, 0.2);
+  }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .time-row { grid-template-columns: 1fr; gap: 10px; }
+    .speaker-card { flex-direction: column; }
+    .hero-title { font-size: 80px; }
+    .nav-links { display: none; }
+    .map-overlay-box {
+      position: relative;
+      bottom: 0;
+      left: 0;
+      max-width: 100%;
+      border-radius: 0;
+      box-shadow: none;
+      border-top: 1px solid var(--bloom-sky);
+    }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Q.U.O.K.A</div>
+    <div class="nav-links">
+      <a href="#vision">OUR VISION</a>
+      <a href="#timetable">SCHEDULE</a>
+      <a href="#speaker">SPEAKERS</a>
+      <a href="#map">LOCATION</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div id="petals-container"></div>
+    <div class="hero-content">
+      <div class="hero-badge">2026 Q.U.O.K.A Annual Meeting</div>
+      <h1 class="hero-title"><span class="italic">In</span> Bloom</h1>
+      <p class="hero-slogan">올해, 우리 함께 만개해요</p>
+      
+      <div style="margin-top: 20px; color: var(--bloom-denim); font-weight: 500; font-family: var(--font-accent); font-size: 20px;">
+        SEOUL, 2026. 03. 21
+      </div>
+    </div>
+  </header>
+
+  <!-- Vision Section -->
+  <section id="vision" class="reveal">
+    <div class="section-header">
+      <span class="section-label">2026 RESEARCH VISION</span>
+      <h2 class="section-title">우리가 함께 그려갈 <span class="accent">작은 발걸음들</span></h2>
+    </div>
+
+    <div class="vision-grid">
+      <div class="vision-card">
+        <span class="vision-num">01</span>
+        <h3 class="vision-title">배움의 만개</h3>
+        <p class="vision-en">Natural Growth</p>
+        <p class="vision-desc">작은 씨앗이 시간이 흘러 꽃을 피우듯, AI 융합교육이 선생님들의 교실과 교육 속에 자연스럽게 피어나길 희망합니다.</p>
+      </div>
+      <div class="vision-card">
+        <span class="vision-num">02</span>
+        <h3 class="vision-title">곁이 되는 공동체</h3>
+        <p class="vision-en">Supportive Community</p>
+        <p class="vision-desc">거창한 목표보다 서로의 수업을 응원하고 고민을 들어주는 따뜻한 동료가 되고 싶습니다. 혼자가 아닌 함께이기에 가능한 변화를 믿습니다.</p>
+      </div>
+      <div class="vision-card">
+        <span class="vision-num">03</span>
+        <h3 class="vision-title">다시 찾은 봄</h3>
+        <p class="vision-en">New Beginnings</p>
+        <p class="vision-desc">작년의 소중한 기억을 토대로, 다시 찾아온 새 학기의 설렘을 함께 나누고 싶습니다. Q.U.O.K.A 연구회와 봄을 만끽해보아요.</p>
+      </div>
+
+      <div class="vision-card">
+        <span class="vision-num">04</span>
+        <h3 class="vision-title">AI 사고 실험의 장</h3>
+        <p class="vision-en">Reflective Practice</p>
+        <p class="vision-desc">화려한 기술보다는 교육적 가치에 집중합니다. AI 기술을 접목한 교육을 통해 학생들의 생각이 책임 있는 행동으로 이어질 수 있도록 함께 연구합니다.</p>
+      </div>
+      <div class="vision-card">
+        <span class="vision-num">05</span>
+        <h3 class="vision-title">마음을 보듬는 기술</h3>
+        <p class="vision-en">Empathetic Tech</p>
+        <p class="vision-desc">학생들의 정서 데이터를 단순한 숫자가 아닌 아이들의 사회정서 역량 성장을 돕는 도구로 활용합니다. 기술이 어떻게 사람의 마음을 따뜻하게 읽어낼 수 있을지 모색합니다.</p>
+      </div>
+      <div class="vision-card">
+        <span class="vision-num">06</span>
+        <h3 class="vision-title">네트워크 확장</h3>
+        <p class="vision-en">Lasting Connection</p>
+        <p class="vision-desc">지역의 경계를 넘어 마음이 맞는 동료 선생님들과 연결되고자 합니다. 전국 어디에서든 좋은 사례를 나누며 오랫동안 함께 걸어갈 수 있는 네트워크를 꿈꿉니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timetable Section -->
+  <section id="timetable" class="reveal">
+    <div class="section-header">
+      <span class="section-label">EVENT SCHEDULE</span>
+      <h2 class="section-title">총회 <span class="accent">타임테이블</span></h2>
+    </div>
+
+    <div class="timetable-box">
+      <div class="time-row">
+        <div class="time-val">13:00 —</div>
+        <div class="time-info">
+          <h4>등록 및 웰컴 네트워킹</h4>
+          <p>네임택 수령 및 웰컴 케이터링 · 자유로운 안부 인사</p>
+          <span class="time-tag">Networking</span>
+        </div>
+      </div>
+      <div class="time-row">
+        <div class="time-val">13:30 —</div>
+        <div class="time-info">
+          <h4>1부 오프닝: Let's Bloom Together</h4>
+          <p>연구회 비전 나눔 및 올해의 활동 로드맵 소개</p>
+          <span class="time-tag">Opening</span>
+        </div>
+      </div>
+      <div class="time-row">
+        <div class="time-val">14:00 —</div>
+        <div class="time-info">
+          <h4>아이스브레이킹: 진진가(眞眞假) 퀴즈</h4>
+          <p>서로의 이야기에 귀 기울이는 '진실 진실 가짜' 게임</p>
+          <span class="time-tag">Ice Breaking</span>
+        </div>
+      </div>
+      <div class="time-row">
+        <div class="time-val">14:30 —</div>
+        <div class="time-info">
+          <h4>2부 특강 ① 미래 교육 생태계의 변화와 교사의 연구 혁신</h4>
+          <p>천재교육 T셀파사업본부 김황 부문장 (50분)</p>
+          <span class="time-tag">Special Lecture</span>
+        </div>
+      </div>
+      <div class="time-row">
+        <div class="time-val">15:20 —</div>
+        <div class="time-info">
+          <h4>티타임 (Tea Time)</h4>
+          <p>차 한 잔과 함께하는 편안한 휴식</p>
+          <span class="time-tag">Break</span>
+        </div>
+      </div>
+      <div class="time-row">
+        <div class="time-val">15:40 —</div>
+        <div class="time-info">
+          <h4>2부 특강 ② AI 마음일기 비하인드 스토리</h4>
+          <p>심스페이스 오정섭 대표 (50분) · 기술과 정서의 만남</p>
+          <span class="time-tag">Special Insight</span>
+        </div>
+      </div>
+      <div class="time-row">
+        <div class="time-val">16:30 —</div>
+        <div class="time-info">
+          <h4>클로징: 올해, 우리 함께 만개해요</h4>
+          <p>단체 사진 촬영 및 2026 분과 신청 안내</p>
+          <span class="time-tag">Closing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Speaker Section -->
+  <section id="speaker" class="reveal">
+    <div class="section-header">
+      <span class="section-label">SPEAKERS</span>
+      <h2 class="section-title">함께 이야기를 들려주실 <span class="accent">분들</span></h2>
+    </div>
+
+    <div class="speaker-grid">
+      <div class="speaker-card">
+        <div class="speaker-avatar">KH</div>
+        <div class="speaker-meta">
+          <h5>김황 부문장</h5>
+          <div class="role">천재교육 T셀파 사업본부</div>
+          <p>교사 공동체의 연구가 갖는 소중한 가치와, 우리가 마주할 미래 교육 환경에 대해 이야기합니다.</p>
+        </div>
+      </div>
+      <div class="speaker-card">
+        <div class="speaker-avatar">JS</div>
+        <div class="speaker-meta">
+          <h5>오정섭 대표</h5>
+          <div class="role">심스페이스 (SimSpace)</div>
+          <p>AI 마음일기 서비스를 준비하며 고민했던 순간들과, 아이들을 향한 따뜻한 기술의 뒷이야기를 나눕니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section id="map" class="reveal">
+    <div class="section-header">
+      <span class="section-label">LOCATION</span>
+      <h2 class="section-title">오시는 길</h2>
+    </div>
+    <div class="map-wrapper">
+      <iframe class="map-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3164.845831968874!2d127.01524827641214!3d37.48796542833075!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca1153e7f4749%3A0xc6657c91e70e28d5!2z7ISc7Jq46rWQ7Jyh64yA7ZWZ6rWQIOyCrO2ZpeychO2VqeyytOycoeq0gA!5e0!3m2!1sko!2skr!4v1711000000000!5m2!1sko!2skr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-overlay-box">
+        <h4>사향융합체육관 312호</h4>
+        <p>서울교육대학교 내 위치</p>
+        <p style="font-size: 12px; color: #999; margin-top: 4px;">서울특별시 서초구 서초중앙로 96</p>
+        <div class="dress-code-tag">DRESS CODE: DENIM 👖</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Q.U.O.K.A</div>
+    <p style="font-size: 14px; color: var(--bloom-warm-gray); margin-bottom: 10px;">Quality · Unified · Outcomes · Knowledge · Adaption</p>
+    <p style="font-family: var(--font-accent); font-style: italic; font-size: 18px; color: var(--bloom-denim-light);">"Let's Bloom Together"</p>
+    <p style="font-size: 11px; margin-top: 40px; color: #ccc;">© 2026 Q.U.O.K.A RESEARCH GROUP. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <script>
+    // Petal Animation
+    const container = document.getElementById('petals-container');
+    const colors = ['#FFEBEE', '#F3E5F5', '#E3F2FD', '#FFFFFF'];
+
+    function createPetal() {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      
+      const size = Math.random() * 15 + 8;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 1.5}px`;
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = Math.random() * 8 + 7 + 's';
+      petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+      petal.style.opacity = Math.random() * 0.5 + 0.1;
+      
+      container.appendChild(petal);
+
+      setTimeout(() => petal.remove(), 15000);
+    }
+
+    setInterval(createPetal, 400);
+
+    // Reveal Logic
+    function reveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        if (elementTop < windowHeight - 100) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+
+    window.addEventListener("scroll", reveal);
+    window.onload = reveal;
+  </script>
+</body>
+</html>
